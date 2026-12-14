@@ -1,0 +1,13 @@
+{
+  "name": "Sample Design System",
+  "version": "0.1.0",
+  "description": "A small, MUI-based design system that shows how a Figsmith pack is put together.",
+  "checks": {
+    "content_max_width": 800,
+    "forbidden_typography": ["h1", "h2"],
+    "hand_border_radius": "error",
+    "forbidden": [
+      { "pattern": "\\blorem ipsum\\b", "message": "placeholder text — write realistic sample copy" }
+    ]
+  }
+}

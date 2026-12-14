@@ -1,0 +1,549 @@
+{
+  "pack": "sample",
+  "source": "hand-written",
+  "components": [
+    {
+      "component": "Button",
+      "codeNames": [
+        "Button"
+      ],
+      "heading": "<Button>",
+      "renderable": true,
+      "page": "Button",
+      "description": "A clickable control that triggers an action.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "contained",
+            "outlined",
+            "text"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "secondary",
+            "error",
+            "inherit"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "state"
+        }
+      ]
+    },
+    {
+      "component": "IconButton",
+      "codeNames": [
+        "IconButton"
+      ],
+      "heading": "<IconButton>",
+      "renderable": true,
+      "page": "IconButton",
+      "description": "A compact button that shows only an icon.",
+      "properties": [
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "secondary",
+            "error",
+            "inherit"
+          ]
+        },
+        {
+          "name": "edge",
+          "type": "edge",
+          "values": [
+            "start",
+            "end",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "TextField",
+      "codeNames": [
+        "TextField"
+      ],
+      "heading": "<TextField>",
+      "renderable": true,
+      "page": "TextField",
+      "description": "A single-line or multi-line text input with a label.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "outlined",
+            "filled"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "error"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "state"
+        }
+      ]
+    },
+    {
+      "component": "Select",
+      "codeNames": [
+        "Select",
+        "MenuItem",
+        "FormControl",
+        "InputLabel"
+      ],
+      "heading": "<Select>",
+      "renderable": true,
+      "page": "Select",
+      "description": "A dropdown for choosing one value from a list.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "outlined",
+            "filled"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "state"
+        }
+      ]
+    },
+    {
+      "component": "Checkbox",
+      "codeNames": [
+        "Checkbox",
+        "FormControlLabel"
+      ],
+      "heading": "<Checkbox>",
+      "renderable": true,
+      "page": "Checkbox",
+      "description": "A box that toggles one option, or selects items in a list.",
+      "properties": [
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "secondary",
+            "error"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Switch",
+      "codeNames": [
+        "Switch",
+        "FormControlLabel"
+      ],
+      "heading": "<Switch>",
+      "renderable": true,
+      "page": "Switch",
+      "description": "A toggle for a setting that applies immediately.",
+      "properties": [
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "secondary"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "labelPlacement",
+          "type": "labelPlacement",
+          "values": [
+            "start",
+            "end",
+            "top",
+            "bottom"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "RadioGroup",
+      "codeNames": [
+        "RadioGroup",
+        "Radio",
+        "FormControlLabel"
+      ],
+      "heading": "<RadioGroup>",
+      "renderable": true,
+      "page": "RadioGroup",
+      "description": "A set of radio buttons where exactly one option is chosen.",
+      "properties": [
+        {
+          "name": "row",
+          "type": "state"
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "primary",
+            "secondary"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Card",
+      "codeNames": [
+        "Card",
+        "CardHeader",
+        "CardContent",
+        "CardActions"
+      ],
+      "heading": "<Card>",
+      "renderable": true,
+      "page": "Card",
+      "description": "A bordered surface that groups related content and actions.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "outlined",
+            "elevation"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Typography",
+      "codeNames": [
+        "Typography"
+      ],
+      "heading": "<Typography>",
+      "renderable": true,
+      "page": "Typography",
+      "description": "Renders text with a style from the theme's type scale.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "subtitle1",
+            "subtitle2",
+            "body1",
+            "body2",
+            "caption",
+            "overline"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "text.primary",
+            "text.secondary",
+            "primary",
+            "error"
+          ]
+        },
+        {
+          "name": "align",
+          "type": "align",
+          "values": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Chip",
+      "codeNames": [
+        "Chip"
+      ],
+      "heading": "<Chip>",
+      "renderable": true,
+      "page": "Chip",
+      "description": "A compact label for a status, a tag or a filter.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "filled",
+            "outlined"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "error",
+            "success"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Alert",
+      "codeNames": [
+        "Alert",
+        "AlertTitle"
+      ],
+      "heading": "<Alert>",
+      "renderable": true,
+      "page": "Alert",
+      "description": "An inline message about the state of a page or a task.",
+      "properties": [
+        {
+          "name": "severity",
+          "type": "severity",
+          "values": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "standard",
+            "outlined",
+            "filled"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Dialog",
+      "codeNames": [
+        "Dialog",
+        "DialogTitle",
+        "DialogContent",
+        "DialogContentText",
+        "DialogActions"
+      ],
+      "heading": "<Dialog>",
+      "renderable": true,
+      "page": "Dialog",
+      "description": "A modal window that asks for a decision or a small amount of input.",
+      "properties": [
+        {
+          "name": "maxWidth",
+          "type": "maxWidth",
+          "values": [
+            "xs",
+            "sm",
+            "md"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "state"
+        }
+      ]
+    },
+    {
+      "component": "Tabs",
+      "codeNames": [
+        "Tabs",
+        "Tab"
+      ],
+      "heading": "<Tabs>",
+      "renderable": true,
+      "page": "Tabs",
+      "description": "Switches between related views within the same page.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "standard",
+            "scrollable",
+            "fullWidth"
+          ]
+        },
+        {
+          "name": "orientation",
+          "type": "orientation",
+          "values": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "textColor",
+          "type": "textColor",
+          "values": [
+            "primary",
+            "secondary",
+            "inherit"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Table",
+      "codeNames": [
+        "Table",
+        "TableContainer",
+        "TableHead",
+        "TableBody",
+        "TableRow",
+        "TableCell",
+        "TablePagination"
+      ],
+      "heading": "<Table>",
+      "renderable": true,
+      "page": "Table",
+      "description": "A grid of rows and columns for comparing records.",
+      "properties": [
+        {
+          "name": "size",
+          "type": "size",
+          "values": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "stickyHeader",
+          "type": "state"
+        }
+      ]
+    },
+    {
+      "component": "Avatar",
+      "codeNames": [
+        "Avatar"
+      ],
+      "heading": "<Avatar>",
+      "renderable": true,
+      "page": "Avatar",
+      "description": "A round image or set of initials that represents a person or a team.",
+      "properties": [
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "circular",
+            "rounded",
+            "square"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "Divider",
+      "codeNames": [
+        "Divider"
+      ],
+      "heading": "<Divider>",
+      "renderable": true,
+      "page": "Divider",
+      "description": "A thin line that separates groups of content.",
+      "properties": [
+        {
+          "name": "orientation",
+          "type": "orientation",
+          "values": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "variant",
+          "values": [
+            "fullWidth",
+            "inset",
+            "middle"
+          ]
+        }
+      ]
+    }
+  ]
+}

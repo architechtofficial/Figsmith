@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0&display=swap">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@mui/material@5.14.20/umd/material-ui.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.10/babel.min.js"></script>
+<style>
+html,body,#root{margin:0;min-height:100%}
+/* Material Symbols Rounded — the icon family. Weight 300 is fixed both in the
+   font URL and here: not a setting the agent has to remember, and no other
+   weight is loaded. */
+.material-symbols-rounded{
+  font-family:'Material Symbols Rounded';
+  font-weight:normal;font-style:normal;font-size:24px;line-height:1;
+  letter-spacing:normal;text-transform:none;display:inline-block;
+  white-space:nowrap;word-wrap:normal;direction:ltr;
+  -webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
+  font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;
+  user-select:none;vertical-align:middle;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+// ── THEME ──────────────────────────────────────────────────────────────
+// MUI theme options from the design-system pack (`theme.json`), filled in by
+// `core/screen.py` when the page is assembled. `{}` means MUI's defaults.
+window.dsTheme = __THEME__;
+</script>
+
+<script>
+// Variable part of the shell: title, navigation and menu rows. It used to be
+// fixed JSX, so changing one icon meant editing the source by hand; as data
+// it can be picked and changed from the studio. `assemble()` embeds it from
+// `config/shell.json`.
+window.dsShell = __SHELL_DATA__;
+</script>
+
+<script type="text/babel" data-presets="react">
+const { ThemeProvider, createTheme, CssBaseline, Box, Container, Paper, Card, CardHeader,
+  CardContent, CardActions, CardMedia, Grid, Stack, Divider, Typography, TextField, Select,
+  MenuItem, InputLabel, FormControl, FormHelperText, FormLabel, FormGroup, FormControlLabel,
+  Checkbox, Radio, RadioGroup, Switch, Button, ButtonGroup, IconButton, Fab, Chip, Avatar,
+  AvatarGroup, Badge, Alert, AlertTitle, Skeleton, LinearProgress, CircularProgress, Backdrop,
+  Link, Tooltip, Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableContainer,
+  TablePagination, Pagination, PaginationItem, Tabs, Tab, List, ListItem, ListItemText,
+  ListItemIcon, ListItemButton, ListSubheader, Breadcrumbs, Menu, MenuList, Autocomplete,
+  Accordion, AccordionSummary, AccordionDetails, Stepper, Step, StepLabel, StepContent,
+  Toolbar, AppBar, Drawer, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions,
+  Snackbar, Rating, Slider, ToggleButton, ToggleButtonGroup, BottomNavigation,
+  BottomNavigationAction, SpeedDial, SpeedDialAction, InputAdornment, OutlinedInput,
+  Collapse, Fade, Popover, Portal, useMediaQuery } = MaterialUI;
+const { useState } = React;
+
+// ── Shell ───────────────────────────────────────────────────────────────
+// The top bar and menu are the same on every screen. The agent used to
+// rewrite them on every run: a hamburger icon appeared with no menu behind
+// it, and mobile never got a bottom navigation. Leaving the fixed area to
+// generation means a slightly different menu on every screen.
+//
+// The shell behaves differently at three breakpoints:
+//   XL/LG (1200+)  single-column menu, permanent; a row's submenu opens to
+//                  the side on hover, the hamburger collapses the menu to an
+//                  icon rail
+//   LG–MD (900+)   menu hidden, the hamburger opens a drawer with an overlay
+//   below MD       bottom navigation; the Menu tab opens a full-page menu
+//                  screen
+const MENU_WIDTH = 256;
+const SUBMENU_WIDTH = 240;
+const RAIL_WIDTH = 72;
+const DRAWER_WIDTH = 320;
+
+// Shell data comes from `config/shell.json`. If the placeholder was not filled
+// (a path that opens the template by hand) defaults keep the page from
+// rendering blank — this guard was needed exactly once.
+const SHELL = (typeof window !== 'undefined' && window.dsShell) || {};
+const SHELL_TITLE = SHELL.title || 'Sample App';
+const TOP_ACTIONS = SHELL.top_actions || [
+  { name: 'Search', icon: 'search' },
+  { name: 'Notifications', icon: 'notifications' },
+  { name: 'Profile', icon: 'account_circle' },
+];
+
+// Bottom navigation: the primary items plus the menu tab as the last one.
+const BOTTOM_NAV = (SHELL.primary || []).concat(
+  [SHELL.menu_tab || { name: 'Menu', icon: 'menu' }]);
+
+// Primary items are on the bottom navigation on mobile, so they are not in
+// the module list. The desktop menu and drawer put the ones marked
+// `in_menu` at the start of the list.
+const MENU_ITEMS = SHELL.menu || [];
+const DESKTOP_MENU = (SHELL.primary || []).filter((o) => o.in_menu)
+  .concat(MENU_ITEMS);
+const hasChildren = (o) => Array.isArray(o.children) && o.children.length > 0;
+
+// Translucent primary tints for the selected row; derived from the theme so
+// any palette works.
+const tint = (theme, a) => MaterialUI.alpha(theme.palette.primary.main, a);
+
+function SymbolIcon({ name, ...rest }) {
+  return <span className="material-symbols-rounded" {...rest}>{name}</span>;
+}
+
+// The menu content appears in three places: the permanent desktop menu, the
+// drawer on narrow screens, and the full-page menu screen on mobile. One
+// definition.
+//
+// Row anatomy: `Expand Icon · Menu Icon · Menu Label`. Without the chevron
+// the menu read like a flat list and an item with children could not be told
+// from one without. The selected row is marked with the theme's primary
+// colour, not MUI's grey default, so the selected state is always visible.
+//
+// `rail`: collapsed menu, icons only. Label, badge and chevron are hidden;
+// a dot on the icon's corner stands in for the badge. `hovered`: the row
+// whose submenu is open, so it keeps its highlight while the pointer moves
+// onto the sub panel.
+function MenuTree({ items = MENU_ITEMS, selected, select, dense, rail,
+                    hovered, onHover }) {
+  return (
+    <List dense={dense} sx={{ py: 0 }}>
+      {items.map((o) => {
+        const row = (
+        <ListItemButton
+          key={o.name}
+          selected={selected === o.name}
+          onClick={() => select(o.name)}
+          onMouseEnter={onHover && (() => onHover(o))}
+          onFocus={onHover && (() => onHover(o))}
+          aria-label={rail ? o.name : undefined}
+          aria-haspopup={hasChildren(o) ? 'menu' : undefined}
+          aria-expanded={hasChildren(o) ? hovered === o.name : undefined}
+          sx={{
+            borderRadius: 2,
+            mb: 0.25,
+            py: 1,
+            pr: 1,
+            ...(rail && { px: 0, justifyContent: 'center',
+                          '& .MuiListItemIcon-root': { minWidth: 0 } }),
+            ...(hovered === o.name && { bgcolor: 'action.hover' }),
+            color: 'text.primary',
+            '& .MuiListItemIcon-root': { color: 'text.secondary' },
+            '&.Mui-selected': {
+              // Tinted primary rather than `action.selected` grey, which does
+              // not carry the accent and made the selected row vanish into
+              // the list. The left bar marks the selected row.
+              bgcolor: (theme) => tint(theme, 0.08),
+              boxShadow: (theme) => `inset 3px 0 0 ${theme.palette.primary.main}`,
+              color: 'primary.main',
+              '& .MuiListItemIcon-root': { color: 'primary.main' },
+              '&:hover': { bgcolor: (theme) => tint(theme, 0.12) },
+            },
+          }}
+        >
+          {/* `data-label`: when the studio selects an icon, this is how it
+              knows which shell data row it belongs to — otherwise "which
+              `donut_small`?" has no answer. */}
+          <ListItemIcon sx={{ minWidth: rail ? 0 : 36, position: 'relative' }}>
+            <SymbolIcon name={o.icon} data-label={o.name} />
+            {rail && o.badge && (
+              <Box sx={{ position: 'absolute', top: -1, right: -3, width: 8, height: 8,
+                         borderRadius: '50%', bgcolor: 'secondary.main' }} />
+            )}
+          </ListItemIcon>
+          {!rail && <ListItemText
+            primary={o.name}
+            primaryTypographyProps={{ variant: 'body2', noWrap: true }}
+          />}
+          {/* Badge: marks a newly added module in the menu. Small and
+              filled in the secondary colour so it does not compete with the
+              row's own colour. */}
+          {!rail && o.badge && (
+            <Chip
+              label={o.badge}
+              size="small"
+              color="secondary"
+              sx={{ height: 18, fontSize: 10, fontWeight: 600, ml: 1,
+                    '& .MuiChip-label': { px: 0.75 } }}
+            />
+          )}
+          {/* Expand Icon: only on items with children. On a row with no
+              sub-list the arrow was a promise that hovering opened nothing. */}
+          {!rail && hasChildren(o) && (
+            <SymbolIcon name="chevron_right"
+                  style={{ fontSize: 18, color: 'rgba(0,0,0,.38)', marginLeft: 8 }} />
+          )}
+        </ListItemButton>
+        );
+        // In the collapsed rail a row without children has no panel to open;
+        // a tooltip carries the label. A full-height empty panel just to show
+        // a title was too much.
+        return rail && !hasChildren(o)
+          ? <Tooltip key={o.name} title={o.name} placement="right">{row}</Tooltip>
+          : row;
+      })}
+    </List>
+  );
+}
+
+// Whether the shell is on is decided when the page is written: off for
+// screens that carry their own header. The `typeof` guard keeps the page
+// from rendering blank if a second path filling the template misses the
+// placeholder — that happened exactly once.
+const SHELL_ENABLED = (typeof __SHELL__ === "boolean") ? __SHELL__ : true;
+
+function Shell({ children }) {
+  const wide = useMediaQuery('(min-width:1200px)');    // XL and LG
+  const narrow = useMediaQuery('(max-width:899px)');   // below MD
+  const [open, setOpen] = useState(false);             // drawer
+  // XL/LG: `collapsed` is the menu folded to an icon rail by the hamburger.
+  // `openSub` is the name of the row whose sub panel is open — the panel
+  // opens over the content and does not shift the layout.
+  const [collapsed, setCollapsed] = useState(false);
+  const [openSub, setOpenSub] = useState(null);
+  const [current, setCurrent] = useState(
+    ((SHELL.primary || [])[0] || {}).name || null);
+  const [subCurrent, setSubCurrent] = useState(null);
+  const openItem = DESKTOP_MENU.find((o) => o.name === openSub);
+  const [bottomTab, setBottomTab] = useState(0);
+  const [menuScreen, setMenuScreen] = useState(false);
+
+  // The menu screen opens full page, as its own screen rather than a drawer.
+  const menuScreenOpen = narrow && menuScreen;
+
+  return (
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+      {/* `data-shell`: the studio's inspector looks for this marker. The
+          shell is common to every screen and is not in `screen.jsx` — a user
+          who picked a top-bar icon and said "change this" was asking for
+          something the agent could never see, and the run ended silently
+          without changing anything. */}
+      <AppBar position="static" color="primary" data-shell="top-bar">
+        <Toolbar>
+          {/* The hamburger is there at every breakpoint. Showing it only on
+              narrow screens left no way to close the menu on desktop. On
+              XL/LG it collapses the menu to the rail — no overlay, and the
+              first level stays permanent. */}
+          <IconButton
+            color="inherit"
+            edge="start"
+            aria-label="Menu"
+            onClick={() => {
+              if (wide) { setCollapsed((v) => !v); setOpenSub(null); }
+              else if (narrow) setMenuScreen(true);
+              else setOpen(true);
+            }}
+          >
+            <SymbolIcon name={wide && !collapsed ? 'menu_open' : 'menu'} />
+          </IconButton>
+          <Typography variant="h6" sx={{ flexGrow: 1, ml: 1 }}>
+            {SHELL_TITLE}
+          </Typography>
+          {TOP_ACTIONS.map((o) => (
+            <IconButton key={o.name} color="inherit" aria-label={o.name}>
+              <SymbolIcon name={o.icon} data-label={o.name} />
+            </IconButton>
+          ))}
+        </Toolbar>
+      </AppBar>
+
+      <Box sx={{ display: 'flex', alignItems: 'flex-start', minHeight: 'calc(100vh - 64px)' }}>
+        {/* XL/LG: single-column menu. Hovering a row with children opens its
+            panel to the right of the menu, over the content; it closes when
+            the pointer leaves both. The collapsed rail opens the same panel;
+            its title carries the row name, so it also labels the icon. */}
+        {wide && (
+          <Box
+            component="nav"
+            data-shell="menu"
+            onMouseLeave={() => setOpenSub(null)}
+            onKeyDown={(e) => { if (e.key === 'Escape') setOpenSub(null); }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setOpenSub(null);
+            }}
+            sx={{
+              position: 'relative',
+              width: collapsed ? RAIL_WIDTH : MENU_WIDTH,
+              flex: 'none',
+              alignSelf: 'stretch',
+              p: 1,
+              borderRight: 1,
+              borderColor: 'divider',
+              bgcolor: 'background.paper',
+              transition: (theme) => theme.transitions.create('width',
+                { duration: theme.transitions.duration.shorter }),
+              zIndex: (theme) => theme.zIndex.drawer,
+            }}
+          >
+            <MenuTree
+              items={DESKTOP_MENU}
+              selected={current}
+              select={(name) => { setCurrent(name); setSubCurrent(null); }}
+              rail={collapsed}
+              hovered={openSub}
+              onHover={(o) => setOpenSub(hasChildren(o) ? o.name : null)}
+            />
+            {openItem && (
+              <Box
+                role="menu"
+                aria-label={openItem.name}
+                sx={{
+                  position: 'absolute', top: 0, left: '100%', minHeight: '100%',
+                  width: SUBMENU_WIDTH,
+                  bgcolor: 'background.paper',
+                  borderRight: 1, borderLeft: 1, borderColor: 'divider',
+                  boxShadow: 8,
+                }}
+              >
+                <Typography variant="subtitle2"
+                            sx={{ px: 2, py: 1.5, fontWeight: 600,
+                                  borderBottom: 1, borderColor: 'divider' }}>
+                  {openItem.name}
+                </Typography>
+                {hasChildren(openItem) && (
+                  <List sx={{ p: 1 }}>
+                    {openItem.children.map((a) => (
+                      <ListItemButton
+                        key={a}
+                        role="menuitem"
+                        selected={current === openItem.name && subCurrent === a}
+                        onClick={() => { setCurrent(openItem.name); setSubCurrent(a); setOpenSub(null); }}
+                        sx={{
+                          borderRadius: 2, py: 1,
+                          '&.Mui-selected': {
+                            bgcolor: (theme) => tint(theme, 0.08),
+                            color: 'primary.main',
+                          },
+                        }}
+                      >
+                        <ListItemText primary={a}
+                                      primaryTypographyProps={{ variant: 'body2' }} />
+                      </ListItemButton>
+                    ))}
+                  </List>
+                )}
+              </Box>
+            )}
+          </Box>
+        )}
+
+        {/* LG–MD: the menu moves into a drawer, with an overlay when open. */}
+        {!wide && !narrow && (
+          <Drawer open={open} onClose={() => setOpen(false)}
+                  PaperProps={{ 'data-shell': 'menu' }}>
+            <Box sx={{ width: DRAWER_WIDTH, p: 1 }} role="presentation">
+              <MenuTree items={DESKTOP_MENU} selected={current}
+                        select={(name) => { setCurrent(name); setSubCurrent(null); setOpen(false); }} />
+            </Box>
+          </Drawer>
+        )}
+
+        <Box component="main" sx={{ flex: 1, minWidth: 0, pt: 2.5, pb: narrow ? 9 : 4 }}>
+          {children}
+        </Box>
+      </Box>
+
+      {/* Below MD: primary navigation moves to the bottom. */}
+      {narrow && (
+        <BottomNavigation
+          data-shell="bottom-nav"
+          value={bottomTab}
+          onChange={(e, v) => {
+            setBottomTab(v);
+            setMenuScreen(v === BOTTOM_NAV.length - 1);
+          }}
+          showLabels
+          sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, borderTop: 1, borderColor: 'divider' }}
+        >
+          {BOTTOM_NAV.map((o) => (
+            <BottomNavigationAction key={o.name} label={o.name}
+                                    icon={<SymbolIcon name={o.icon} data-label={o.name} />} />
+          ))}
+        </BottomNavigation>
+      )}
+
+      {/* Menu screen: full page, every module reachable from here. */}
+      {menuScreenOpen && (
+        <Box data-shell="menu-screen"
+             sx={{ position: 'fixed', inset: 0, bgcolor: 'background.paper', zIndex: 1300,
+                   display: 'flex', flexDirection: 'column' }}>
+          <AppBar position="static" color="primary">
+            <Toolbar>
+              <IconButton color="inherit" edge="start" aria-label="Back"
+                          onClick={() => { setMenuScreen(false); setBottomTab(0); }}>
+                <SymbolIcon name="arrow_back" />
+              </IconButton>
+              <Typography variant="h6" sx={{ ml: 1 }}>Menu</Typography>
+            </Toolbar>
+          </AppBar>
+          <Box sx={{ flex: 1, overflowY: 'auto', p: 2, pb: 9 }}>
+            <MenuTree selected={current}
+                      select={(name) => { setCurrent(name); setMenuScreen(false); setBottomTab(0); }} />
+          </Box>
+        </Box>
+      )}
+    </Box>
+  );
+}
+
+__SCREEN__
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <ThemeProvider theme={createTheme(window.dsTheme)}>
+    <CssBaseline />
+    {/* Shell-less screens: sign-in, full-page wizard, print view. A screen
+        can turn the frame off by setting `Screen.noShell = true`. */}
+    {(SHELL_ENABLED && !Screen.noShell) ? <Shell><Screen /></Shell> : <Screen />}
+  </ThemeProvider>
+);
+</script>
+</body>
+</html>

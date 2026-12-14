@@ -1,0 +1,78 @@
+{
+ "_about": [
+  "Says which rule in the rule ledger is actually checked in code.",
+  "`pattern` is a regular expression that matches the rule's text, `check` is",
+  "the name of the function in check.py. Only rules of the given scope are looked at.",
+  "",
+  "Adding a line here means 'this rule is now checked' — so the function is",
+  "written first and added here afterwards. The other way round would report a",
+  "check that does not exist and make the ledger useless."
+ ],
+ "code": [
+  {
+   "check": "radius_findings",
+   "pattern": "radius|corner round|border radius|köşe yuvarlatma"
+  },
+  {
+   "check": "icon_findings",
+   "pattern": "material symbols|icon famil|icon weight|icon style|different icon|ikon ailesi|ikon ağırlığı|ikon aile|farklı ikon|ikon stilleri"
+  },
+  {
+   "check": "typography_findings",
+   "pattern": "^h[1-4] (should not|must not) be used|outside (the )?typography styles|roboto as (the )?font famil|^h[1-4] kullanılmamalıdır|typography stilleri dışında|font ailesi olarak roboto"
+  },
+  {
+   "check": "header_findings",
+   "pattern": "header"
+  },
+  {
+   "check": "width_findings",
+   "pattern": "column(s)? (of )?(empty )?(space|margin|gutter)|empty column|content area container|should not be (arbitrarily )?(widened|stretched)|12 column|kolon boşluk|içerik alanı container|rastgele genişletilmemelidir|12 kolon"
+  },
+  {
+   "check": "select_findings",
+   "pattern": "inputlabel|inside (a )?form ?control|select.*label|form control içinde|select.*etiket"
+  },
+  {
+   "check": "table_findings",
+   "pattern": "column count|number of columns|table width|must not overflow|should not overflow|kolon sayısı|tablo genişliği|taşmamalıdır"
+  },
+  {
+   "check": "empty_form_findings",
+   "pattern": "sample data|example data|should be shown filled|must not be left empty|should not be left empty|örnek veri|dolu gösterilmelidir|boş bırakılmamalıdır"
+  },
+  {
+   "check": "empty_icon_button_findings",
+   "pattern": "icon ?button"
+  },
+  {
+   "check": "check:hard-coded-colour",
+   "pattern": "colou?r.*token|token.*colou?r|hard-?coded colou?r|arbitrary spacing|system spacing|renk.*token|token.*renk|sabit renk|rastgele boşluk|sistem spacing"
+  },
+  {
+   "check": "check:component-contract",
+   "pattern": "variant|prop|outside (the )?defined components|defined component|varyant|bileşen dışında|tanımlı bileşen"
+  },
+  {
+   "check": "row_count_findings",
+   "pattern": "10 rows|ten rows|tablolarda 10 satır|10 satır"
+  },
+  {
+   "check": "typography_findings",
+   "pattern": "h1.*h2.*h3.*h4|forbidden.*typography|yasak.*typography"
+  },
+  {
+   "check": "aria_findings",
+   "pattern": "accessible name|aria|tooltip (should|must) be used|guess the (icon's )?meaning|erişilebilir isim|tooltip kullanılmalıdır|anlamını tahmin"
+  }
+ ],
+ "human": [
+  "should not (have to )?think|düşünmemelidir",
+  "should be understandable|should be easy to understand|easily understand|anlaşılmalıdır|anlaşılır olmalıdır|kolay anlayabileceği",
+  "should feel|should not give the impression|hissettirmelidir|izlenimi vermemelidir",
+  "readable|legible|okunabilir|okunaklı",
+  "should be appropriate|appropriately|uygun olmalıdır|uygun şekilde|uygun biçimde",
+  "should be consistent|consistency|tutarlı olmalıdır|tutarlılık",
+  "where necessary|when needed|depending on the scenario|gerekli durumlarda|ihtiyaç duyulduğunda|senaryoya göre"
+ ]
+}

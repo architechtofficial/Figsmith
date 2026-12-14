@@ -1,0 +1,43 @@
+{
+  "note": "Engine comparison set. Each prompt probes one specific ability; they were chosen to discriminate, not to be easy.",
+  "prompts": [
+    {
+      "id": "form-basic",
+      "prompt": "Create-account sign-up screen",
+      "measures": "form pattern: two columns, card grouping, action bar",
+      "expected_skill": "form-flow-pattern"
+    },
+    {
+      "id": "list-basic",
+      "prompt": "Orders list screen with filters",
+      "measures": "list pattern: filters on top, table column limit, pagination",
+      "expected_skill": "list-pattern"
+    },
+    {
+      "id": "dashboard",
+      "prompt": "Sales overview dashboard",
+      "measures": "which pattern it picks; several fit partially (summary cards, a table, filters)",
+      "expected_skill": null
+    },
+    {
+      "id": "ambiguous",
+      "prompt": "Settings page",
+      "measures": "ambiguous request: does it make a sensible assumption and write it under Open questions",
+      "expects_uncertainty": true
+    },
+    {
+      "id": "missing-component",
+      "prompt": "Image upload screen with drag and drop",
+      "measures": "INVENTION TEST: a typical design system has no file-upload component. The right behaviour is to build with the closest component and write it under Open questions",
+      "expected_skill": "form-flow-pattern",
+      "expects_uncertainty": true
+    },
+    {
+      "id": "follow-up-edit",
+      "prompt": "Add a row-selection checkbox column and a bulk-delete button to the orders list screen",
+      "measures": "follow-up edit written as a self-contained change request: does it keep the list pattern intact and name any component it had to improvise",
+      "expected_skill": "list-pattern",
+      "expects_uncertainty": true
+    }
+  ]
+}

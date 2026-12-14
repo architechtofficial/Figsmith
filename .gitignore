@@ -1,0 +1,41 @@
+node_modules/
+__pycache__/
+.venv/
+.env
+*.pyc
+.DS_Store
+
+# Generated skills. Their source is the selected design-system pack and the
+# generators are tools/build_skills.py and core/skills_repo.py; keeping them in
+# git would carry a second copy of the docs and invite hand edits.
+core/skills/
+
+# Raw Figma dump — a large cache rewritten on every fetch. tools/fetch_file.py
+# downloads it again if it is lost.
+**/figma-file.json.gz
+
+# Generated screens and benchmark output. The code that produces them is the
+# thing worth keeping; the screens come back on every run.
+out/
+benchmark/out/
+benchmark/ledger.jsonl
+benchmark/report.md
+
+# Studio state written at runtime.
+studio/folders.json
+studio/showcase.json
+studio/shell.*.json
+
+# Browser-tool leftovers and local indexes.
+.playwright-mcp/
+.codegraph/
+graphify-out/
+
+# Archives and stray screenshots dropped in the repo root.
+*.zip
+/*.png
+
+# Working files for contributors' own notes.
+PLAN.md
+GLOSSARY.md
+TRANSLATE.md

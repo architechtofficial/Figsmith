@@ -1,0 +1,34 @@
+{
+  "title": "Sample App",
+  "primary": [
+    { "name": "Home", "icon": "home", "in_menu": true },
+    { "name": "Projects", "icon": "folder" },
+    { "name": "Reports", "icon": "bar_chart" },
+    { "name": "Account", "icon": "person", "in_menu": true }
+  ],
+  "menu_tab": { "name": "Menu", "icon": "menu" },
+  "top_actions": [
+    { "name": "Search", "icon": "search" },
+    { "name": "Notifications", "icon": "notifications" },
+    { "name": "Profile", "icon": "account_circle" }
+  ],
+  "menu": [
+    {
+      "name": "All Projects",
+      "icon": "folder_open",
+      "children": ["Active", "Archived", "Templates"]
+    },
+    {
+      "name": "Analytics",
+      "icon": "insights",
+      "children": ["Monthly", "Exports"]
+    },
+    { "name": "Tasks", "icon": "task_alt" },
+    { "name": "Messages", "icon": "mail", "badge": "NEW" },
+    {
+      "name": "Settings",
+      "icon": "settings",
+      "children": ["Profile", "Team", "Billing"]
+    }
+  ]
+}
