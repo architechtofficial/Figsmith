@@ -8,11 +8,11 @@
 # OpenAI-compatible chat-completions endpoint through Microsoft Agent Framework
 # (LLM_API_KEY, LLM_MODEL, optional LLM_BASE_URL) — see .env.example.
 
-agent-framework-core==1.26.0
+agent-framework-core==1.27.0
 agent-framework-openai==1.18.2
 github-copilot-sdk==1.0.35
-playwright==1.65.3
-pypdf==7.3.0
+playwright==1.66.0
+pypdf==7.3.1
 
 # transitive
 annotated-types==0.8.0
@@ -23,10 +23,10 @@ greenlet==3.5.6
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.29.0
-idna==3.21
+idna==3.22
 jiter==0.19.0
 msgspec==0.23.0
-openai==3.65.0
+openai==3.66.0
 opentelemetry-api==1.46.1
 pydantic==2.14.4
 pydantic_core==2.50.5
